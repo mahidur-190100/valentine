@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Rashida ❤️ cutu babi · Valentine memories</title>
+  <!-- clean, highly readable fonts: Quicksand (sans) & Caveat (handwritten romantic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffb3c6 0%, #ff4d6d 100%);
+      font-family: 'Quicksand', sans-serif;  /* super clear */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating hearts */
+    #hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      color: rgba(255, 80, 120, 0.7);
+      font-size: 24px;
+      user-select: none;
+      animation: floatUp 4s linear forwards;
+      text-shadow: 0 0 5px #fff;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* main card */
+    .card {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 48px;
+      padding: 30px 25px;
+      box-shadow: 0 25px 40px rgba(160, 20, 40, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.6) inset;
+      border: 2px solid rgba(255,255,240,0.8);
+      z-index: 10;
+    }
+
+    /* handwriting style for names & romantic parts */
+    .handwritten {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 3.5rem;
+      color: white;
+      text-shadow: 4px 4px 0 #b13e4b, 6px 6px 12px rgba(120, 0, 30, 0.4);
+      text-align: center;
+      margin-bottom: 8px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    /* subhead – clean quicksand */
+    .subhead {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #fff9f9;
+      background: rgba(190, 30, 60, 0.5);
+      display: inline-block;
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      margin: 0 auto 25px;
+      backdrop-filter: blur(4px);
+      border: 1px solid white;
+      letter-spacing: 0.5px;
+    }
+
+    .wish-text {
+      background: rgba(255, 240, 245, 0.8);
+      padding: 28px 20px;
+      border-radius: 50px 50px 50px 0;
+      margin: 20px 0 35px;
+      box-shadow: 8px 8px 0 #d43b5c;
+      border: 2px solid #ffffff;
+    }
+
+    .wish-text p {
+      font-size: 1.5rem;
+      line-height: 1.6;
+      color: #a12243;
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .wish-text .signature {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #b13e4b;
+      text-align: right;
+      border-top: 2px dashed #ff99aa;
+      padding-top: 15px;
+    }
+
+    /* ----- MEMORY SLIDESHOW (instead of grid) ----- */
+    .memory-section {
+      margin: 40px 0 20px;
+    }
+
+    .memory-head {
+      font-size: 2.8rem;
+      font-family: 'Caveat', cursive;
+      color: white;
+      text-align: center;
+      text-shadow: 2px 2px 0 #bc3f4f;
+      margin-bottom: 20px;
+    }
+    .memory-head span {
+      margin: 0 10px;
+    }
+
+    /* slideshow container */
+    .slideshow-container {
+      background: rgba(255,255,240,0.3);
+      backdrop-filter: blur(6px);
+      border-radius: 60px 60px 40px 40px;
+      padding: 25px 20px 30px;
+      border: 2px solid white;
+      box-shadow: 0 15px 20px #b33b52;
+    }
+
+    .main-memory-card {
+      background: white;
+      border-radius: 40px 40px 30px 30px;
+      overflow: hidden;
+      box-shadow: 0 15px 25px -5px #9e1e40;
+      border: 4px solid white;
+      max-width: 550px;
+      margin: 0 auto 20px;
+      transition: 0.2s;
+    }
+
+    .main-memory-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      border-bottom: 4px solid #ffb3c6;
+    }
+
+    .memory-caption {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.4rem;
+      padding: 18px 12px;
+      background: #fff0f3;
+      color: #c9184a;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .memory-caption i {
+      color: #ff4d6d;
+      margin: 0 5px;
+    }
+
+    /* navigation buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 10px 0 5px;
+    }
+
+    .mem-btn {
+      background: #ffecf0;
+      border: 3px solid white;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      padding: 12px 30px;
+      border-radius: 60px;
+      color: #b13e4b;
+      box-shadow: 0 8px 0 #a1334b, 0 10px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1;
+    }
+
+    .mem-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #a1334b, 0 7px 12px rgba(0,0,0,0.1);
+    }
+
+    .mem-btn:disabled {
+      opacity: 0.5;
+      transform: translateY(0);
+      box-shadow: 0 5px 0 #a75a6b;
+      pointer-events: none;
+    }
+
+    #seeMemoriesBtn {
+      background: #ffdae0;
+      font-size: 1.8rem;
+      padding: 16px 40px;
+      margin-bottom: 15px;
+      box-shadow: 0 10px 0 #b3415e, 0 12px 20px rgba(150,0,30,0.3);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 2rem;
+      color: white;
+      font-family: 'Caveat', cursive;
+      text-shadow: 2px 2px 0 #b13e4b;
+      border-top: 2px solid rgba(255,255,255,0.6);
+      padding-top: 25px;
+    }
+    .footer-note span {
+      background: #ffe7ec;
+      padding: 5px 25px;
+      border-radius: 50px;
+      color: #b13e4b;
+      font-size: 1.6rem;
+      display: inline-block;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 600px) {
+      h1 { font-size: 2.5rem; }
+      .subhead { font-size: 1.2rem; }
+      .wish-text p { font-size: 1.3rem; }
+      .memory-head { font-size: 2.2rem; }
+      .mem-btn { font-size: 1.2rem; padding: 10px 20px; }
+      #seeMemoriesBtn { font-size: 1.5rem; padding: 14px 25px; }
+      .memory-caption { font-size: 1.2rem; }
+    }
+    @media (max-width: 380px) {
+      .nav-buttons { gap: 12px; }
+      .mem-btn { font-size: 1rem; padding: 8px 16px; }
+    }
+
+    /* hide slideshow initially */
+    .slideshow-container {
+      display: none;
+    }
+
+    .show-slideshow {
+      display: block;
+    }
+
+    /* tiny heart pulse */
+    .heart-pulse {
+      animation: pulse 1.5s infinite;
+      display: inline-block;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); color: #ff1744; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="hearts-container"></div>
+
+  <div class="card">
+    <h1>Happy Valentine's Day <br> Rashida ❤️ cutu babi</h1>
+    <div style="text-align: center;">
+      <span class="subhead">🌹 my forever person 🌹</span>
+    </div>
+
+    <!-- Valentine wish (clear fonts) -->
+    <div class="wish-text">
+      <p>
+        💖 My dearest <strong>Rashida (cutu babi)</strong>, 💖<br>
+        tumi je amar shona, moner bhetor jwala. <br>
+        Every heartbeat whispers your name, every memory shines like a flame.<br>
+        This Valentine's Day, I just want you to know –<br>
+        you're the cutest babi, my dream, my glow.<br>
+        ❤️ i love you more than all the roses and the moon ❤️
+      </p>
+      <div class="signature">
+        — your trial 2 month boppen <span class="heart-pulse">❤️</span>
+      </div>
+    </div>
+
+    <!-- MEMORY LANE with slideshow (button + next/prev) -->
+    <div class="memory-section">
+      <div class="memory-head">
+        <span>💕</span> memory lane <span>💕</span>
+      </div>
+
+      <!-- big CTA button to see memories -->
+      <div style="text-align: center;">
+        <button class="mem-btn" id="seeMemoriesBtn">📸 See Memories</button>
+      </div>
+
+      <!-- slideshow container (hidden initially) -->
+      <div id="slideshowContainer" class="slideshow-container">
+        <!-- main display: photo + caption -->
+        <div class="main-memory-card" id="memoryDisplay">
+          <img id="memoryImage" src="" alt="memory with cutu babi">
+          <div id="memoryCaption" class="memory-caption"></div>
+        </div>
+
+        <!-- prev / next + back (hide slideshow) -->
+        <div class="nav-buttons">
+          <button class="mem-btn" id="prevBtn" disabled>⭅ Prev</button>
+          <button class="mem-btn" id="nextBtn">Next ⭆</button>
+        </div>
+        <div style="text-align: center; margin-top: 10px;">
+          <button class="mem-btn" id="closeBtn">❤️ Close memories</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>i choose you, rashida — always ❤️</span>
+    </div>
+    <p style="text-align: center; color: white; margin-top: 20px; opacity: 0.9;"> 
+      💕 each picture holds a memory with you 💕
+    </p>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- floating hearts (same as before, always active) ----------
+      const heartsContainer = document.getElementById('hearts-container');
+      function createHeart() {
+        const heart = document.createElement('span');
+        heart.classList.add('heart-float');
+        const symbols = ['❤️', '🧡', '💖', '💘', '💝', '💗', '💓'];
+        heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        const size = Math.floor(Math.random() * 30) + 20;
+        heart.style.fontSize = size + 'px';
+        heart.style.left = Math.random() * 100 + '%';
+        const duration = Math.random() * 4 + 3;
+        heart.style.animation = `floatUp ${duration}s linear forwards`;
+        heart.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+        heart.style.opacity = Math.random() * 0.6 + 0.3;
+        heartsContainer.appendChild(heart);
+        setTimeout(() => { if (heart.parentNode) heart.remove(); }, duration * 1000);
+      }
+      setInterval(createHeart, 380);
+      for (let i = 0; i < 8; i++) setTimeout(createHeart, i * 150);
+      document.body.addEventListener('click', () => {
+        for (let i = 0; i < 2; i++) setTimeout(createHeart, i * 100);
+      });
+
+      // ---------- MEMORY SLIDESHOW DATA ----------
+      const memories = [
+      { img: "photos/1.jpg", caption: "❤️ first eid together ❤️" },
+        { img: "photos/2.jpg", caption: "❤️ cox with cutu babi ❤️" },
+        { img: "photos/3.jpg", caption: "❤️ always beside you ❤️" },
+        { img: "photos/4.jpg", caption: "❤️ your rose ❤️" },
+        { img: "photos/5.jpeg", caption: "❤️ cutu babi ❤️" }
+      ];
+
+      let currentIndex = 0;
+
+      // DOM elements
+      const seeBtn = document.getElementById('seeMemoriesBtn');
+      const slideshowContainer = document.getElementById('slideshowContainer');
+      const memoryImage = document.getElementById('memoryImage');
+      const memoryCaption = document.getElementById('memoryCaption');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const closeBtn = document.getElementById('closeBtn');
+
+      // helper to update displayed photo & caption, and button states
+      function updateDisplay() {
+        const mem = memories[currentIndex];
+        memoryImage.src = mem.img;
+        memoryImage.alt = mem.caption;
+        memoryCaption.innerHTML = mem.caption;
+
+        // prev/next enabled/disabled
+        prevBtn.disabled = (currentIndex === 0);
+        nextBtn.disabled = (currentIndex === memories.length - 1);
+      }
+
+      // show slideshow (with first image)
+      function showSlideshow() {
+        currentIndex = 0;               // start from first memory
+        updateDisplay();
+        slideshowContainer.classList.add('show-slideshow');
+        // smooth scroll to slideshow (optional)
+        slideshowContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // hide slideshow
+      function hideSlideshow() {
+        slideshowContainer.classList.remove('show-slideshow');
+      }
+
+      // Event listeners
+      seeBtn.addEventListener('click', showSlideshow);
+
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateDisplay();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < memories.length - 1) {
+          currentIndex++;
+          updateDisplay();
+        }
+      });
+
+      closeBtn.addEventListener('click', hideSlideshow);
+
+      // Also close by clicking outside? no need, but we can ensure starting hidden
+      // slideshow already hidden by CSS (display:none) — classList show overrides
+
+      // if someone opens and resizes, all good
+
+      // Bonus: swipe not needed, but buttons fully responsive
+    })();
+  </script>
+  <!-- tiny style to keep slideshow hidden until button -->
+  <style>
+    .slideshow-container { display: none; }
+    .show-slideshow { display: block; }
+    /* ensure buttons have cursor pointer */
+    .mem-btn { cursor: pointer; }
+  </style>
+</body>
+</html>
